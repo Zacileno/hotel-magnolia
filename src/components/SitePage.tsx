@@ -4,7 +4,7 @@ import { addressMap } from "@/lib/map";
 import { translateForms, unifyFormTitles } from "@/lib/forms";
 import { cardLists, galleryLayout } from "@/lib/gallery";
 import { headerFooter } from "@/lib/chrome";
-import { articleLayout } from "@/lib/articles";
+import { articleLayout, newsPhotos } from "@/lib/articles";
 import { guestReviews } from "@/lib/reviews";
 import type { PageData } from "@/lib/content";
 import SiteScripts from "@/components/SiteScripts";
@@ -12,7 +12,7 @@ import SiteScripts from "@/components/SiteScripts";
 /** One page of the site: the original page markup (cleaned) + the behaviour of the old theme */
 export default function SitePage({ page }: { page: PageData }) {
   // smaller photo versions for phones + early download of the top slider photo (PageSpeed / LCP)
-  const { html, hero } = optimizeHero(cardLists(galleryLayout(headerFooter(translateForms(unifyFormTitles(addressMap(articleLayout(guestReviews(page.html, page.lang), page.bodyClass), page.lang), page.lang), page.lang), page.lang, page.path))));
+  const { html, hero } = optimizeHero(cardLists(galleryLayout(headerFooter(translateForms(unifyFormTitles(addressMap(articleLayout(newsPhotos(guestReviews(page.html, page.lang)), page.bodyClass), page.lang), page.lang), page.lang), page.lang, page.path))));
   if (hero) preload(hero, { as: "image", imageSrcSet: heroSrcSet(hero), imageSizes: HERO_SIZES, fetchPriority: "high" });
   return (
     <>

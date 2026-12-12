@@ -22,6 +22,16 @@ for (const file of readdirSync(PAGES)) {
     .webp({ quality: 80 })
     .toFile(path.join("public", src));
   list[thumb] = { src, width, height };
+  // portrait photo: the 300×200 thumbnail cuts its sides → own 4:3 crop (640×480) for the news cards
+  if (height > width) {
+    const small = full.replace(/\.\w+$/, "-news.webp");
+    await sharp(path.join("public", source))
+      .rotate()
+      .resize({ width: 640, height: 480, fit: "cover" })
+      .webp({ quality: 80 })
+      .toFile(path.join("public", small));
+    list[thumb].small = small;
+  }
 }
 writeFileSync("src/lib/article-photos.json", JSON.stringify(list, null, 2) + "\n");
 console.log(list);

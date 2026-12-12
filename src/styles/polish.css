@@ -529,6 +529,8 @@ html body .event-left .event-list-item-date {
   overflow: hidden;
 }
 html body .event-left .event-list-item-date img {
+  aspect-ratio: 4 / 3; /* Lenka 2026-11-24: a bit taller (was 3 / 2) */
+  object-fit: cover;
   transition: transform 0.6s ease;
 }
 html body .event-left:hover .event-list-item-date img {

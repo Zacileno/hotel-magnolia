@@ -7,7 +7,8 @@
   "/wp-content/uploads/2021/06/IMG_8501-300x200.jpg": {
     "src": "/wp-content/uploads/2021/06/IMG_8501-article.webp",
     "width": 1000,
-    "height": 1500
+    "height": 1500,
+    "small": "/wp-content/uploads/2021/06/IMG_8501-news.webp"
   },
   "/wp-content/uploads/2021/07/hazmburk-min-1-300x200.jpg": {
     "src": "/wp-content/uploads/2021/07/hazmburk-min-1-article.webp",

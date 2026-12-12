@@ -5,7 +5,7 @@
 // The thumbnail is replaced by the bigger photo it was made from (WebP by scripts/optimize-articles.mjs).
 import articlePhotos from "@/lib/article-photos.json";
 
-const PHOTOS: Record<string, { src: string; width: number; height: number } | undefined> = articlePhotos;
+const PHOTOS: Record<string, { src: string; width: number; height: number; small?: string } | undefined> = articlePhotos;
 const PHOTO_SIZES = "(max-width: 900px) 100vw, 500px";
 
 // inner wrapper of a post: thumbnail header, title, date, text … end of the article
@@ -41,5 +41,17 @@ export function articleLayout(html: string, bodyClass: string): string {
       `</div><div class="hm-article"><div class="hm-article-photo">${bigPhoto(thumb)}</div>` +
       `<div class="hm-article-text">${title}<div class="hm-article-date">${day}</div>${text}</div>${second}</div>${form}`
     );
+  });
+}
+
+// News cards (bottom of the Czech pages): the photos are shown about 355 px wide, but the markup only asked for the
+// 300 px thumbnails → sharper versions of the same photos (Lenka 2026-11-24: photos a bit taller, polish.css).
+export function newsPhotos(html: string): string {
+  return html.replace(/(<div class="event-list-item-date">\s*)(<img[^>]*>)/g, (_m, before: string, img: string) => {
+    const src = /\ssrc="([^"]+)"/.exec(img)?.[1] ?? "";
+    const photo = PHOTOS[src];
+    const sizes = 'sizes="(max-width: 767px) 100vw, 400px"';
+    if (img.includes("srcset=")) return before + img.replace(/sizes="[^"]*"/, sizes);
+    return before + (photo?.small ? img.replace(`src="${src}"`, `src="${photo.small}"`) : img);
   });
 }
